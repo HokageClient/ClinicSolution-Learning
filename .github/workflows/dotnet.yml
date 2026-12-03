@@ -1,6 +1,5 @@
 name: Clinic Automated Testing
 
-# Когда запускать? При пуше в ветку master
 on:
   push:
     branches: [ "master" ]
@@ -9,26 +8,21 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest # Тесты будут идти на Linux-сервере
+    runs-on: ubuntu-latest # РўРµСЃС‚С‹ Р±СѓРґСѓС‚ РёРґС‚Рё РЅР° Linux-СЃРµСЂРІРµСЂРµ
 
     steps:
-    # 1. Скачиваем код из репозитория
     - uses: actions/checkout@v3
 
-    # 2. Устанавливаем .NET (GitHub сам подберет версию или укажите 6.0/7.0/8.0)
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
-        dotnet-version: 10.0.x # Укажите ту версию, которую выбирали при создании проекта!
+        dotnet-version: 10.0.x # РЈРєР°Р¶РёС‚Рµ С‚Сѓ РІРµСЂСЃРёСЋ, РєРѕС‚РѕСЂСѓСЋ РІС‹Р±РёСЂР°Р»Рё РїСЂРё СЃРѕР·РґР°РЅРёРё РїСЂРѕРµРєС‚Р°!
 
-    # 3. Восстанавливаем библиотеки
     - name: Restore dependencies
       run: dotnet restore
 
-    # 4. Собираем проект
     - name: Build
       run: dotnet build --no-restore
 
-    # 5. ЗАПУСКАЕМ ТЕСТЫ
     - name: Test
       run: dotnet test --no-build --verbosity normal
